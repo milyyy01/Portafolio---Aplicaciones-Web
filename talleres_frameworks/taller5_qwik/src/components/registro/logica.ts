@@ -18,6 +18,7 @@ export const usePacientes = () => {
         pacientes: [] as Paciente[],
     });
     
+    // eslint-disable-next-line qwik/no-use-visible-task
     useVisibleTask$(() => {
         const guardado = localStorage.getItem("pacientes");
         if (guardado) estado.pacientes = JSON.parse(guardado);
