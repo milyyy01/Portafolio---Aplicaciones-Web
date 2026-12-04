@@ -1,4 +1,6 @@
 // Utilidades compartidas y autenticación simulada para la demo SGRU.
+export const FORMATO_CORREO_ULEAM = /^[^\s@]+@(live\.)?uleam\.edu\.ec$/i
+export const MENSAJE_CORREO_ULEAM = 'Usa tu correo institucional (@uleam.edu.ec o @live.uleam.edu.ec).'
 export const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function valor(id) { return document.getElementById(id).value.trim() }
@@ -37,6 +39,31 @@ function usuariosRegistrados() {
 export function autenticarUsuario(correo, contrasena) {
   const normalizado = String(correo || '').trim().toLowerCase()
   return usuariosRegistrados().find(u => u.correo.toLowerCase() === normalizado && u.contrasena === contrasena) ?? null
+}
+
+// Crea una cuenta de residente y la guarda en localStorage junto a las de demostración.
+// Devuelve { ok: true, usuario } o { ok: false, error }.
+export function registrarUsuario({ nombre, correo, contrasena }) {
+  const correoNorm = String(correo || '').trim().toLowerCase()
+  const lista = usuariosRegistrados()
+  if (lista.some(u => u.correo.toLowerCase() === correoNorm)) {
+    return { ok: false, error: 'Ya existe una cuenta con este correo.' }
+  }
+  const usuario = {
+    correo: correoNorm, contrasena, rol: 'residente',
+    nombre: String(nombre).trim().replace(/\s+/g, ' '), registrado: new Date().toISOString()
+  }
+  try {
+    localStorage.setItem(CLAVE_USUARIOS, JSON.stringify([...lista, usuario]))
+  } catch {
+    return { ok: false, error: 'No se pudo guardar la cuenta en este navegador.' }
+  }
+  return { ok: true, usuario }
+}
+
+// Lista de cuentas para el administrador (sin contraseñas).
+export function leerUsuarios() {
+  return usuariosRegistrados().map(({ contrasena, ...publico }) => publico)
 }
 
 export function leerSesion() {

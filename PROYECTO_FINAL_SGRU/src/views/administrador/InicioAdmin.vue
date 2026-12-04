@@ -74,6 +74,7 @@ function verDetalle(id) {
         <a href="#/admin/inicio" class="pestana activa">Inicio</a>
         <a href="#/admin/solicitudes" class="pestana">Solicitudes</a>
         <a href="#/admin/habitaciones" class="pestana">Habitaciones</a>
+        <a href="#/admin/usuarios" class="pestana">Usuarios</a>
         <a href="#/admin/tickets" class="pestana">Tickets</a>
         <a href="#/admin/reportes" class="pestana">Reportes</a>
       </div>

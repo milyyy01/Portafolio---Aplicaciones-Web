@@ -31,6 +31,18 @@ const perfilesIniciales = {
   'estudiante3@uleam.edu.ec': { ...perfilResidenteDefecto, nombre: 'Ana Zambrano', correo: 'estudiante3@uleam.edu.ec' }
 }
 
+// Perfil inicial de una cuenta recién creada (se guarda antes de iniciar sesión).
+export function crearPerfilInicial(correo, nombre) {
+  const c = String(correo).trim().toLowerCase()
+  guardar(claveUsuario(CLAVE_PERFIL + '_residente', c), { ...perfilResidenteDefecto, nombre, correo: c })
+}
+// Estado del trámite de cualquier residente (para el administrador).
+export function leerEstadoDe(correo) {
+  const c = String(correo).trim().toLowerCase()
+  if (!leerSolicitudPorCorreo(c)) return 'sin-ficha'
+  return leer(claveUsuario('sgruEstadoResidente', c), 'pendiente')
+}
+
 export function leerPerfilResidente() {
   const correo = correoActual()
   return leer(claveUsuario(CLAVE_PERFIL + '_residente', correo), { ...(perfilesIniciales[correo] || perfilResidenteDefecto), correo })

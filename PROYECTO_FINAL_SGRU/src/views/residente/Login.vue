@@ -1,13 +1,44 @@
 <script setup>
 import { ref } from 'vue'
 import { irA } from '@/utils/navegacion'
-import { FORMATO_CORREO, iniciarSesion, autenticarUsuario } from '@/utils/utilidades'
+import { FORMATO_CORREO, FORMATO_CORREO_ULEAM, MENSAJE_CORREO_ULEAM, iniciarSesion, autenticarUsuario, registrarUsuario } from '@/utils/utilidades'
+import { crearPerfilInicial } from '@/utils/datos'
 
+const modo = ref('login') // 'login' | 'registro'
+const nombre = ref('')
+const confirmar = ref('')
+const errorNombre = ref('')
+const errorConfirmar = ref('')
 const correo = ref('')
 const contrasena = ref('')
 const mostrar = ref(false)
 const errorCorreo = ref('')
 const errorContrasena = ref('')
+
+function cambiarModo(nuevo) {
+  modo.value = nuevo
+  errorNombre.value = errorCorreo.value = errorContrasena.value = errorConfirmar.value = ''
+  contrasena.value = confirmar.value = ''
+}
+
+function enviar() { modo.value === 'login' ? entrar() : crearCuenta() }
+
+function crearCuenta() {
+  const c = correo.value.trim()
+  errorNombre.value = nombre.value.trim().length < 3 ? 'Ingresa tu nombre completo.' : ''
+  errorCorreo.value = !c ? 'Ingresa tu correo institucional.'
+    : !FORMATO_CORREO.test(c) ? 'El correo no tiene un formato válido.'
+    : !FORMATO_CORREO_ULEAM.test(c) ? MENSAJE_CORREO_ULEAM : ''
+  errorContrasena.value = contrasena.value.length < 6 ? 'La contraseña debe tener al menos 6 caracteres.' : ''
+  errorConfirmar.value = confirmar.value !== contrasena.value ? 'Las contraseñas no coinciden.' : ''
+  if (errorNombre.value || errorCorreo.value || errorContrasena.value || errorConfirmar.value) return
+
+  const resultado = registrarUsuario({ nombre: nombre.value, correo: c, contrasena: contrasena.value })
+  if (!resultado.ok) { errorCorreo.value = resultado.error; return }
+  crearPerfilInicial(resultado.usuario.correo, resultado.usuario.nombre)
+  iniciarSesion(resultado.usuario.rol, resultado.usuario.correo)
+  irA('/residente/inicio')
+}
 
 function entrar() {
   const c = correo.value.trim()
@@ -19,7 +50,7 @@ function entrar() {
 
   const usuario = autenticarUsuario(c, contrasena.value)
   if (!usuario) {
-    errorContrasena.value = 'Correo o contraseña incorrectos. Verifica tus credenciales de demostración.'
+    errorContrasena.value = 'Correo o contraseña incorrectos.'
     return
   }
   iniciarSesion(usuario.rol, usuario.correo)
@@ -46,26 +77,43 @@ function entrar() {
       </header>
 
       <main class="contenido">
-        <h3>Iniciar sesión</h3>
-        <p class="descripcion">Accede a SGRU para gestionar tu solicitud y tu residencia universitaria.</p>
-        
-        <form id="formularioLogin" novalidate @submit.prevent="entrar">
-          <label for="correo">Correo institucional</label>
+        <h3>{{ modo === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</h3>
+        <p class="descripcion">{{ modo === 'login'
+          ? 'Accede a SGRU para gestionar tu solicitud y tu residencia universitaria.'
+          : 'Regístrate para enviar tu solicitud de residencia universitaria.' }}</p>
+
+        <form id="formularioLogin" novalidate @submit.prevent="enviar">
+          <template v-if="modo === 'registro'">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" v-model="nombre" :class="{ invalido: errorNombre }" placeholder="Ingresa tu nombre completo" autocomplete="name">
+            <small class="error" id="errorNombre">{{ errorNombre }}</small>
+          </template>
+
+          <label for="correo" :style="modo === 'registro' ? 'margin-top:18px' : ''">Correo institucional</label>
           <input type="email" id="correo" v-model="correo" :class="{ invalido: errorCorreo }" placeholder="Ingresa tu correo institucional" autocomplete="username">
           <small class="error" id="errorCorreo">{{ errorCorreo }}</small>
 
           <label for="contrasena">Contraseña</label>
-          <input :type="mostrar ? 'text' : 'password'" id="contrasena" v-model="contrasena" :class="{ invalido: errorContrasena }" placeholder="Ingresa tu contraseña" autocomplete="current-password">
+          <input :type="mostrar ? 'text' : 'password'" id="contrasena" v-model="contrasena" :class="{ invalido: errorContrasena }" placeholder="Ingresa tu contraseña" :autocomplete="modo === 'login' ? 'current-password' : 'new-password'">
           <small class="error" id="errorContrasena">{{ errorContrasena }}</small>
+
+          <template v-if="modo === 'registro'">
+            <label for="confirmar">Confirmar contraseña</label>
+            <input :type="mostrar ? 'text' : 'password'" id="confirmar" v-model="confirmar" :class="{ invalido: errorConfirmar }" placeholder="Repite tu contraseña" autocomplete="new-password">
+            <small class="error" id="errorConfirmar">{{ errorConfirmar }}</small>
+          </template>
 
           <label class="mostrar">
             <input type="checkbox" id="mostrarContrasena" v-model="mostrar"> Mostrar contraseña
           </label>
 
-          <button type="submit" class="boton-principal">Iniciar sesión</button>
+          <button type="submit" class="boton-principal">{{ modo === 'login' ? 'Iniciar sesión' : 'Crear cuenta' }}</button>
         </form>
 
-        <a href="#" class="olvido" id="enlaceOlvido">¿Olvidaste tu contraseña?</a>
+        <a v-if="modo === 'login'" href="#" class="olvido" id="enlaceOlvido">¿Olvidaste tu contraseña?</a>
+        <a href="#" class="olvido" id="enlaceModo" @click.prevent="cambiarModo(modo === 'login' ? 'registro' : 'login')">
+          {{ modo === 'login' ? '¿No tienes cuenta? Crear cuenta' : '¿Ya tienes cuenta? Iniciar sesión' }}
+        </a>
       </main>
 
       <footer class="pie-pagina"></footer>
@@ -172,7 +220,7 @@ input.invalido { border-color: #c0392b; }
 .olvido {
   display: block;
   text-align: center;
-  margin-top: 28px;
+  margin-top: 20px;
   font-size: 11px;
   color: var(--azul-oscuro);
 }

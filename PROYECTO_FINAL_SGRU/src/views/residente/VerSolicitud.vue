@@ -210,23 +210,23 @@ const estadoMeta = computed(() => ESTADO_META[sol?.estado ?? 'Pendiente'])
                 <span class="tl-punto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
                 <div><strong>Ficha enviada</strong><small>Solicitud recibida</small></div>
               </li>
-              <li :class="['tl-item', solicitud?.estado !== 'Pendiente' ? 'tl-done' : 'tl-espera']">
+              <li :class="['tl-item', sol?.estado !== 'Pendiente' ? 'tl-done' : 'tl-espera']">
                 <span class="tl-punto">
-                  <svg v-if="solicitud?.estado !== 'Pendiente'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                  <svg v-if="sol?.estado !== 'Pendiente'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
                   <span v-else>2</span>
                 </span>
                 <div><strong>Evaluación</strong><small>Revisión del administrador</small></div>
               </li>
-              <li :class="['tl-item', solicitud?.estado === 'Aprobada' ? 'tl-done' : 'tl-espera']">
+              <li :class="['tl-item', sol?.estado === 'Aprobada' ? 'tl-done' : 'tl-espera']">
                 <span class="tl-punto">
-                  <svg v-if="solicitud?.estado === 'Aprobada'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                  <svg v-if="sol?.estado === 'Aprobada'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
                   <span v-else>3</span>
                 </span>
                 <div><strong>Asignación</strong><small>Habitación asignada</small></div>
               </li>
-              <li :class="['tl-item tl-last', solicitud?.estado === 'Aprobada' ? 'tl-done' : 'tl-espera']">
+              <li :class="['tl-item tl-last', sol?.estado === 'Aprobada' ? 'tl-done' : 'tl-espera']">
                 <span class="tl-punto">
-                  <svg v-if="solicitud?.estado === 'Aprobada'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                  <svg v-if="sol?.estado === 'Aprobada'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
                   <span v-else>4</span>
                 </span>
                 <div><strong>Compromiso</strong><small>Documento firmado</small></div>
@@ -400,7 +400,6 @@ svg { flex-shrink: 0; }
 .puntaje-fuente svg { width: 13px; height: 13px; }
 
 /* ══ Timeline ══════════════════════════════════════════════════════ */
-.card-timeline { }
 .timeline-titulo { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gris); margin-bottom: 16px; }
 .timeline { list-style: none; display: flex; flex-direction: column; gap: 0; }
 .tl-item {

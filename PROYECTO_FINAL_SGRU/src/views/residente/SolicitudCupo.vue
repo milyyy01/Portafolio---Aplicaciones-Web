@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, computed, watch } from 'vue'
 import { irA } from '@/utils/navegacion'
-import { FORMATO_CORREO, leerSesion } from '@/utils/utilidades'
+import { FORMATO_CORREO, FORMATO_CORREO_ULEAM, MENSAJE_CORREO_ULEAM, leerSesion } from '@/utils/utilidades'
 import { geocodificarLugar, calcularPuntajeTotal } from '@/services/geoService'
 import { enviarSolicitud } from '@/utils/datos'
 
@@ -34,7 +34,8 @@ function validarPaso1() {
   errores.nacimiento = v('nacimiento') === '' ? 'Selecciona tu fecha de nacimiento.'
     : new Date(v('nacimiento')) > new Date() ? 'La fecha no puede ser futura.' : ''
   errores.correo = v('correo') === '' ? 'Ingresa tu correo institucional.'
-    : !FORMATO_CORREO.test(v('correo')) ? 'El correo no tiene un formato válido.' : ''
+    : !FORMATO_CORREO.test(v('correo')) ? 'El correo no tiene un formato válido.'
+    : !FORMATO_CORREO_ULEAM.test(v('correo')) ? MENSAJE_CORREO_ULEAM : ''
   errores.telefono = /^09\d{8}$/.test(v('telefono')) ? '' : 'Ingresa un celular válido de 10 dígitos (09...).'
   errores.carrera = v('carrera') === '' ? 'Selecciona tu carrera.' : ''
   errores.sede = v('sede') === '' ? 'Selecciona tu sede o extensión.' : ''

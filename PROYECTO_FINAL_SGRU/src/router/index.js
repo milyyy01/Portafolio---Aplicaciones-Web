@@ -27,6 +27,7 @@ const rutas = [
   { path: '/admin/inicio',              component: () => import('../views/administrador/InicioAdmin.vue'), meta: { title: 'SGRU - Inicio del administrador', rol: 'administrador' } },
   { path: '/admin/solicitudes',         component: () => import('../views/administrador/ListaSolicitudes.vue'), meta: { title: 'SGRU - Solicitudes de cupo', rol: 'administrador' } },
   { path: '/admin/solicitudes/detalle', component: () => import('../views/administrador/DetalleSolicitud.vue'), meta: { title: 'SGRU - Detalle de solicitud de cupo', rol: 'administrador' } },
+  { path: '/admin/usuarios',            component: () => import('../views/administrador/Usuarios.vue'), meta: { title: 'SGRU - Usuarios registrados', rol: 'administrador' } },
   { path: '/admin/habitaciones',        component: () => import('../views/administrador/Habitaciones.vue'), meta: { title: 'SGRU - Habitaciones', rol: 'administrador' } },
   { path: '/admin/tickets',             component: () => import('../views/administrador/Tickets.vue'), meta: { title: 'SGRU - Tickets de mantenimiento', rol: 'administrador' } },
   { path: '/admin/reportes',            component: () => import('../views/administrador/Reportes.vue'), meta: { title: 'SGRU - Reportes institucionales', rol: 'administrador' } },

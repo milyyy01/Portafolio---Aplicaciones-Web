@@ -6,8 +6,7 @@
 3. `npm run dev` y abre la dirección que muestra la terminal.
 4. Para entregar: `npm run build` genera la carpeta `dist/`.
 
-Para probar: entra con cualquier correo válido y contraseña de 6+ caracteres.
-Si el correo contiene "admin", entras como administrador.
+Para probar: usa una cuenta de demostración o crea la tuya con **Crear cuenta** en la pantalla de inicio de sesión.
 
 ## Estructura
 - `src/views/residente` y `src/views/administrador`: una pantalla = un componente `.vue`
@@ -23,6 +22,13 @@ Si el correo contiene "admin", entras como administrador.
 
 ## Prueba rápida
 `npx vitest run` monta cada pantalla y prueba el flujo de incidencias, el paso 1 de la solicitud y el filtro de solicitudes.
+
+## Crear cuenta y usuarios (administrador)
+
+- En `/login`, el enlace **Crear cuenta** pide nombre, correo y contraseña (6+ caracteres, con confirmación). La cuenta se guarda en `localStorage` (clave `sgruUsuariosDemo`), se crea con rol residente e inicia sesión de inmediato.
+- Al volver a entrar con ese correo y contraseña, la cuenta sigue existiendo.
+- El administrador tiene la pestaña **Usuarios** (`/admin/usuarios`): lista todas las cuentas con su estado de trámite, su solicitud de cupo y sus incidencias. No muestra contraseñas.
+- Las solicitudes siguen en **Solicitudes** y las incidencias en **Tickets**; los residentes nuevos pueden reportar incidencias cuando el administrador les apruebe la solicitud y les asigne habitación.
 
 ## Cuentas de demostración SGRU
 
