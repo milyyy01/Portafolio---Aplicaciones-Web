@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis recordatorios</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Mis recordatorios</h1>
+  <form id="formulario">
+    <input id="texto" placeholder="¿Qué necesitas recordar?" aria-label="Recordatorio" maxlength="140" required>
+    <input id="fecha" type="date" aria-label="Fecha límite">
+    <button>Agregar</button>
+  </form>
+  <p id="contador"></p>
+  <ul id="lista"></ul>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
