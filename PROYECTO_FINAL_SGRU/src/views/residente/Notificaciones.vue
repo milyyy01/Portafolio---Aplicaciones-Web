@@ -15,7 +15,7 @@ const notificaciones = computed(() => {
   }
   if (estado === 'activo') items.push({ id: 'habitacion', clase: 'aprobada', titulo: 'Habitación asignada', detalle: 'Tu asignación de residencia está activa.', fecha: '' })
   if (firmado) items.push({ id: 'compromiso', clase: 'neutra', titulo: 'Documento de compromiso firmado', detalle: 'Tu aceptación quedó guardada en tu cuenta.', fecha: '' })
-  incidencias.forEach(i => items.push({ id: i.codigo, clase: i.estado === 'Resuelta' ? 'aprobada' : 'neutra', titulo: `Incidencia: ${i.tipo}`, detalle: `Habitación ${i.habitacion}: ${i.estado}. ${i.descripcion}`, fecha: i.fecha ? new Date(i.fecha).toLocaleDateString('es-EC') : '' }))
+  incidencias.forEach(i => items.push({ id: i.codigo, clase: i.estado === 'Resuelto' ? 'aprobada' : 'neutra', titulo: `Incidencia: ${i.tipo}`, detalle: `Habitación ${i.habitacion}: ${i.estado}. ${i.descripcion}`, fecha: i.fecha ? new Date(i.fecha).toLocaleDateString('es-EC') : '' }))
   return items.reverse()
 })
 </script>
