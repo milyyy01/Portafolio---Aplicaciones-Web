@@ -3,19 +3,6 @@ export const FORMATO_CORREO_ULEAM = /^[^\s@]+@(live\.)?uleam\.edu\.ec$/i
 export const MENSAJE_CORREO_ULEAM = 'Usa tu correo institucional (@uleam.edu.ec o @live.uleam.edu.ec).'
 export const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function valor(id) { return document.getElementById(id).value.trim() }
-export function ponerError(id, mensaje) {
-  document.getElementById('error-' + id).textContent = mensaje
-  const campo = document.getElementById(id)
-  if (campo) campo.classList.add('invalido')
-}
-export function limpiarError(id) {
-  const error = document.getElementById('error-' + id)
-  if (error) error.textContent = ''
-  const campo = document.getElementById(id)
-  if (campo) campo.classList.remove('invalido')
-}
-
 const CLAVE_SESION = 'sgruSesion'
 const CLAVE_USUARIOS = 'sgruUsuariosDemo'
 
