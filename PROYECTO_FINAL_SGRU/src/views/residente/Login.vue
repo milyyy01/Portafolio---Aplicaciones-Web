@@ -37,7 +37,7 @@ function crearCuenta() {
   if (!resultado.ok) { errorCorreo.value = resultado.error; return }
   crearPerfilInicial(resultado.usuario.correo, resultado.usuario.nombre)
   iniciarSesion(resultado.usuario.rol, resultado.usuario.correo)
-  irA('/residente/inicio')
+  irA('/residente/bienvenida')
 }
 
 function entrar() {

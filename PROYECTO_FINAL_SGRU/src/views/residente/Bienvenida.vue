@@ -53,7 +53,6 @@ import { irA } from '@/utils/navegacion'
 
       <footer class="pie-pagina">
         <button type="button" class="boton-comenzar" id="botonComenzar" @click="irA('/residente/solicitud')">Comenzar solicitud</button>
-        <p>Guardado automático - Puedes continuar luego.</p>
       </footer>
     </div>
   </div>
