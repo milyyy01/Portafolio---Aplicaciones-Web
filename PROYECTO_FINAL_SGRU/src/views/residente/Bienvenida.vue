@@ -52,7 +52,7 @@ import { irA } from '@/utils/navegacion'
       </main>
 
       <footer class="pie-pagina">
-        <button type="button" class="boton-comenzar" id="botonComenzar" @click="irA('/residente/solicitud')">Comenzar solicitud</button>
+        <button type="button" class="boton-comenzar" id="botonComenzar" @click="irA('/residente/inicio')">Continuar</button>
       </footer>
     </div>
   </div>
